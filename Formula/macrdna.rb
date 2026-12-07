@@ -1,9 +1,9 @@
 class Macrdna < Formula
   desc "Zero-SIP userspace AMD RDNA GPU driver, SDK, and runtimes for Apple Silicon Macs over Thunderbolt"
   homepage "https://github.com/trozzelle/macrdna"
-  url "https://github.com/trozzelle/macrdna/releases/download/v0.1.0/macrdna-0.1.0-macos-arm64.tar.gz"
-  sha256 "0f673649688a6acaa13a31c61d9afb5b13ddbef9f5326e917c3568c4a3944189"
-  version "0.1.0"
+  url "https://github.com/trozzelle/macrdna/releases/download/v0.2.0/macrdna-0.2.0-macos-arm64.tar.gz"
+  sha256 "33637c7a79e67184a1d816b656e03ed2893f8a57fc32a7d7d0ede2d39d799d95"
+  version "0.2.0"
   # Original macrdna source is MIT; the prebuilt archive bundles GPL-2.0-only macrdnad,
   # Apache-2.0 WITH LLVM-exception libamdhip64, MIT Mesa RADV (libvulkan_radeon),
   # NCSA ROCm device libs and HSA runtime (libhsa-runtime64), and redistributable
@@ -22,10 +22,8 @@ class Macrdna < Formula
 
   def caveats
     <<~EOS
-      macrdna needs the unmodified Apple-signed TinyGPU.app (SIP stays enabled):
-        macrdna runtime install tinygpu
-        macrdna doctor
-        macrdna service install
+      Run the guided setup (installs TinyGPU.app, activates DriverKit, and configures the background service):
+        macrdna setup
 
       Build against the SDK:
         eval "$(macrdna sdk env)"
