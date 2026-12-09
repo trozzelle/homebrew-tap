@@ -1,9 +1,9 @@
 class Macrdna < Formula
   desc "Zero-SIP userspace AMD RDNA GPU driver, SDK, and runtimes for Apple Silicon Macs over Thunderbolt"
   homepage "https://github.com/trozzelle/macrdna"
-  url "https://github.com/trozzelle/macrdna/releases/download/v0.2.2/macrdna-0.2.2-macos-arm64.tar.gz"
-  sha256 "99219eb7c7d5e8af7a4ce0e29c5b60f247333b63a06cb04d973138bdfaaf7d9c"
-  version "0.2.2"
+  url "https://github.com/trozzelle/macrdna/releases/download/v0.3.0/macrdna-0.3.0-macos-arm64.tar.gz"
+  sha256 "0dfd046612b5f3a9bcddb9808263dabb0a3a9de90cb39681576f58ee7c70f5fc"
+  version "0.3.0"
   # Original macrdna source is MIT; the prebuilt archive bundles GPL-2.0-only macrdnad,
   # Apache-2.0 WITH LLVM-exception libamdhip64, MIT Mesa RADV (libvulkan_radeon),
   # NCSA ROCm device libs and HSA runtime (libhsa-runtime64), and redistributable
