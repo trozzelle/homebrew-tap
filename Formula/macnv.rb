@@ -1,9 +1,9 @@
 class Macnv < Formula
   desc "Userspace NVIDIA GPU driver and relocatable CUDA SDK for Apple Silicon Macs over Thunderbolt"
   homepage "https://github.com/trozzelle/macnv"
-  url "https://github.com/trozzelle/macnv/releases/download/v0.1.0/macnv-0.1.0-macos-arm64.tar.gz"
-  sha256 "7875e07f8b1947787b03b61aca0bd4b542130fd9dab5df46f83cbe4b737826b7"
-  version "0.1.0"
+  url "https://github.com/trozzelle/macnv/releases/download/v0.1.1/macnv-0.1.1-macos-arm64.tar.gz"
+  sha256 "5fe82f5327f9f8a917fe79d7ced6daff5ebfee200dc513468db83cf164977882"
+  version "0.1.1"
   # macnv and its vendored userspace driver (src/tinynv) are MIT-licensed. NVIDIA GSP
   # firmware and CUDA Toolkit headers are never bundled; `macnv setup` fetches and
   # SHA-256 verifies them. See share/macnv/licenses/.
@@ -11,6 +11,7 @@ class Macnv < Formula
 
   depends_on macos: :sequoia
   depends_on arch: :arm64
+  preserve_rpath
 
   def install
     libexec.install Dir["*"]
@@ -47,6 +48,8 @@ class Macnv < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/macnv version")
+    assert_match "Usage: macnv-stat", shell_output("#{bin}/macnv-stat --help")
+    assert_match "Usage: macnvd", shell_output("#{libexec}/libexec/macnv/macnvd --help")
     assert_predicate libexec/"lib/pkgconfig/macnv-cuda.pc", :exist?
   end
 end
