@@ -2,9 +2,9 @@ class Macnv < Formula
   require "json"
   desc "Userspace NVIDIA GPU driver and relocatable CUDA SDK for Apple Silicon Macs over Thunderbolt"
   homepage "https://github.com/trozzelle/macnv"
-  url "https://github.com/trozzelle/macnv/releases/download/v0.2.0/macnv-0.2.0-macos-arm64.tar.gz"
-  sha256 "731d689d855e90bc03da89509efa400edc24bca0ea5eb714c2e9703d3316ef47"
-  version "0.2.0"
+  url "https://github.com/trozzelle/macnv/releases/download/v0.3.0/macnv-0.3.0-macos-arm64.tar.gz"
+  sha256 "b9a17de6290b5932532234fdfe86dbf9bd46888f93bf6353921f0b2674c80d99"
+  version "0.3.0"
   # macnv and its vendored userspace driver (src/tinynv) are MIT-licensed. NVIDIA GSP
   # firmware and CUDA Toolkit headers are never bundled; `macnv setup` fetches and
   # SHA-256 verifies them. See share/macnv/licenses/.
@@ -50,8 +50,9 @@ class Macnv < Formula
       Build against the CUDA SDK:
         eval "$(macnv sdk env)"
 
-      Optional apps (llama.cpp, stable-diffusion.cpp) are opt-in:
+      Optional apps (llama.cpp, stable-diffusion.cpp, gaming/DXVK) are opt-in:
         macnv app install llama
+        macnv gaming install
     EOS
   end
 
@@ -60,7 +61,13 @@ class Macnv < Formula
     assert_match "Usage: macnv-stat", shell_output("#{bin}/macnv-stat --help")
     assert_match "Usage: macnvd", shell_output("#{libexec}/libexec/macnv/macnvd --help")
     assert_predicate libexec/"lib/pkgconfig/macnv-cuda.pc", :exist?
-    assert_predicate libexec/"lib/libvulkan_nouveau.dylib", :file?
+    %w[libmacnv_wire.dylib libmacnv_metal.dylib libmacnv_wsi_metal.dylib libvulkan_nouveau.dylib].each do |lib|
+      path = libexec/"lib/#{lib}"
+      assert_predicate path, :file?
+      archs = Utils.safe_popen_read("lipo", "-archs", path.to_s).split
+      assert_includes archs, "arm64"
+      assert_includes archs, "x86_64"
+    end
     staged = libexec/"share/vulkan/icd.d/nouveau_icd.json"
     registered = share/"vulkan/icd.d/macnv_nouveau_icd.json"
     assert_predicate staged, :file?
