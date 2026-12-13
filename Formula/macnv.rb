@@ -1,9 +1,10 @@
 class Macnv < Formula
+  require "json"
   desc "Userspace NVIDIA GPU driver and relocatable CUDA SDK for Apple Silicon Macs over Thunderbolt"
   homepage "https://github.com/trozzelle/macnv"
-  url "https://github.com/trozzelle/macnv/releases/download/v0.1.1/macnv-0.1.1-macos-arm64.tar.gz"
-  sha256 "5fe82f5327f9f8a917fe79d7ced6daff5ebfee200dc513468db83cf164977882"
-  version "0.1.1"
+  url "https://github.com/trozzelle/macnv/releases/download/v0.2.0/macnv-0.2.0-macos-arm64.tar.gz"
+  sha256 "731d689d855e90bc03da89509efa400edc24bca0ea5eb714c2e9703d3316ef47"
+  version "0.2.0"
   # macnv and its vendored userspace driver (src/tinynv) are MIT-licensed. NVIDIA GSP
   # firmware and CUDA Toolkit headers are never bundled; `macnv setup` fetches and
   # SHA-256 verifies them. See share/macnv/licenses/.
@@ -30,6 +31,14 @@ class Macnv < Formula
     if (libexec/"lib/cmake/macnv/macnvConfig.cmake").exist?
       (lib/"cmake/macnv").install_symlink libexec/"lib/cmake/macnv/macnvConfig.cmake"
     end
+
+    staged = libexec/"share/vulkan/icd.d/nouveau_icd.json"
+    if staged.file? && (libexec/"lib/libvulkan_nouveau.dylib").file?
+      manifest = JSON.parse(staged.read)
+      manifest.fetch("ICD")["library_path"] = (opt_libexec/"lib/libvulkan_nouveau.dylib").to_s
+      (share/"vulkan/icd.d").mkpath
+      (share/"vulkan/icd.d/macnv_nouveau_icd.json").write(JSON.pretty_generate(manifest) + "\n")
+    end
   end
 
   def caveats
@@ -51,5 +60,13 @@ class Macnv < Formula
     assert_match "Usage: macnv-stat", shell_output("#{bin}/macnv-stat --help")
     assert_match "Usage: macnvd", shell_output("#{libexec}/libexec/macnv/macnvd --help")
     assert_predicate libexec/"lib/pkgconfig/macnv-cuda.pc", :exist?
+    assert_predicate libexec/"lib/libvulkan_nouveau.dylib", :file?
+    staged = libexec/"share/vulkan/icd.d/nouveau_icd.json"
+    registered = share/"vulkan/icd.d/macnv_nouveau_icd.json"
+    assert_predicate staged, :file?
+    assert_predicate registered, :file?
+    icd = JSON.parse(registered.read).fetch("ICD")
+    assert_equal (opt_libexec/"lib/libvulkan_nouveau.dylib").to_s, icd.fetch("library_path")
+    assert_equal JSON.parse(staged.read).fetch("ICD").fetch("api_version"), icd.fetch("api_version")
   end
 end
