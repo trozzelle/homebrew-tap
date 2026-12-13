@@ -2,9 +2,9 @@ class Macnv < Formula
   require "json"
   desc "Userspace NVIDIA GPU driver and relocatable CUDA SDK for Apple Silicon Macs over Thunderbolt"
   homepage "https://github.com/trozzelle/macnv"
-  url "https://github.com/trozzelle/macnv/releases/download/v0.3.1/macnv-0.3.1-macos-arm64.tar.gz"
-  sha256 "9c3a49cfa6371eb0c21732e95a1424ae0c29d29948b3911a92166a23dabf59a1"
-  version "0.3.1"
+  url "https://github.com/trozzelle/macnv/releases/download/v0.3.2/macnv-0.3.2-macos-arm64.tar.gz"
+  sha256 "5a47e6b22c6fa57c4494f0a99950f139cd9c04574f64347dd9c57e306b9adc9f"
+  version "0.3.2"
   # macnv and its vendored userspace driver (src/tinynv) are MIT-licensed. NVIDIA GSP
   # firmware and CUDA Toolkit headers are never bundled; `macnv setup` fetches and
   # SHA-256 verifies them. See share/macnv/licenses/.
