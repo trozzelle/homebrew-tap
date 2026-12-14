@@ -2,9 +2,9 @@ class Macnv < Formula
   require "json"
   desc "Userspace NVIDIA GPU driver and relocatable CUDA SDK for Apple Silicon Macs over Thunderbolt"
   homepage "https://github.com/trozzelle/macnv"
-  url "https://github.com/trozzelle/macnv/releases/download/v0.3.2/macnv-0.3.2-macos-arm64.tar.gz"
-  sha256 "5a47e6b22c6fa57c4494f0a99950f139cd9c04574f64347dd9c57e306b9adc9f"
-  version "0.3.2"
+  url "https://github.com/trozzelle/macnv/releases/download/v0.3.3/macnv-0.3.3-macos-arm64.tar.gz"
+  sha256 "490a4244503feb985ebc526fb37daab67e57cfa019a08adda2221f62de657eab"
+  version "0.3.3"
   # macnv and its vendored userspace driver (src/tinynv) are MIT-licensed. NVIDIA GSP
   # firmware and CUDA Toolkit headers are never bundled; `macnv setup` fetches and
   # SHA-256 verifies them. See share/macnv/licenses/.
@@ -46,6 +46,10 @@ class Macnv < Formula
       Run the guided setup (installs TinyGPU.app, activates DriverKit, fetches NVIDIA GSP
       firmware, and configures the background service):
         macnv setup
+
+      After upgrading macnv, restart the background daemon so it matches the
+      installed CLI and Vulkan/CUDA libraries:
+        macnv service restart
 
       Build against the CUDA SDK:
         eval "$(macnv sdk env)"
