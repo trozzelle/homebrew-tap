@@ -1,9 +1,9 @@
 class Cinder < Formula
   desc "Heterogeneous Apple Silicon Metal 4 + AMD RDNA LLM inference engine for macOS"
   homepage "https://github.com/trozzelle/cinder"
-  url "https://github.com/trozzelle/cinder/releases/download/v0.2.0/cinder-0.2.0-macos-arm64.tar.gz"
-  sha256 "1a9a0af590dc72fafc8e5ffefedb9f057042de90c825c3d19c2bb192880bf030"
-  version "0.2.0"
+  url "https://github.com/trozzelle/cinder/releases/download/v0.2.4/cinder-0.2.4-macos-arm64.tar.gz"
+  sha256 "f8b1e3b760159314c54e5f23feba29a1c4bcf03ce634bbb49380a85046abd240"
+  version "0.2.4"
   # Original Cinder source is MIT; prebuilt r9700_ops.hsaco links NCSA ROCm device
   # bitcode via macrdna-hipcc. See share/cinder/licenses/.
   license "MIT"
